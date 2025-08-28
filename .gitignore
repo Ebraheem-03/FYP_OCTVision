@@ -1,0 +1,10 @@
+# Ignore Node.js dependencies
+server/node_modules/
+client/node_modules/
+
+# Ignore environment variables
+.env
+server/.env
+
+# Ignore virtual environment
+server/flask_model/venv/
