@@ -102,7 +102,7 @@ with gr.Blocks(title="OCTVision") as demo:
         "# OCTVision\n"
         "Sorts a retinal OCT scan into **CNV, DME, drusen or normal** with an Inception V3 model, and shows a "
         "Grad-CAM heatmap of where it looked. A ResNet18 gate first checks that the image is an OCT scan.\n\n"
-        "B.Sc. final-year project at COMSATS Lahore by Syed Ebraheem Hammad Gillani (model and ML), "
+        "B.Sc. final-year project at COMSATS University Islamabad by Syed Ebraheem Hammad Gillani (model and ML), "
         "Muhammad Farooq Sheikh (web app) and Sibt E Hassan (APIs, explainability, LLM reports). "
         "[Code and test results](https://github.com/Ebraheem-03/FYP_OCTVision). "
         "**Research demo, not a medical device.**"
