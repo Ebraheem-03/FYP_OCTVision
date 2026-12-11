@@ -1,0 +1,74 @@
+{
+  "test_images": 1000,
+  "accuracy": 0.987,
+  "correct": 987,
+  "per_class": {
+    "CNV": {
+      "n": 250,
+      "precision": 0.9611,
+      "recall": 0.988
+    },
+    "DME": {
+      "n": 250,
+      "precision": 0.9881,
+      "recall": 1.0
+    },
+    "DRUSEN": {
+      "n": 250,
+      "precision": 1.0,
+      "recall": 0.96
+    },
+    "NORMAL": {
+      "n": 250,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "confusion": {
+    "rows_true_cols_pred": [
+      "CNV",
+      "DME",
+      "DRUSEN",
+      "NORMAL"
+    ],
+    "matrix": [
+      [
+        247,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        250,
+        0,
+        0
+      ],
+      [
+        10,
+        0,
+        240,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        250
+      ]
+    ]
+  },
+  "gate_refused_real_scans": 38,
+  "seconds_cpu": 74.7,
+  "torch": "2.15.0+cpu",
+  "source": {
+    "mendeley_version": 3,
+    "archive": "ZhangLabData.zip",
+    "counts": {
+      "CNV": 250,
+      "DME": 250,
+      "DRUSEN": 250,
+      "NORMAL": 250
+    }
+  }
+}
