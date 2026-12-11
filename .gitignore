@@ -8,3 +8,6 @@ server/.env
 
 # Ignore virtual environment
 server/flask_model/venv/
+eval/data/
+server/uploads/*
+!server/uploads/.gitkeep

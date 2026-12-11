@@ -1,0 +1,39 @@
+name: Evaluate
+
+# Downloads the public OCT test split and measures the classifier on it.
+# Started by hand; commits eval/results.json, eval/RESULTS.md and demo examples.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install torch torchvision pillow --index-url https://download.pytorch.org/whl/cpu
+      - name: Fetch test split
+        run: python eval/fetch_test_set.py
+      - name: Evaluate
+        run: python eval/evaluate.py
+      - name: Pick demo examples (two per class)
+        run: |
+          mkdir -p demo/examples
+          for c in CNV DME DRUSEN NORMAL; do
+            find "eval/data/test/$c" -type f | sort | head -2 | xargs -I{} cp {} demo/examples/
+          done
+          ls -la demo/examples
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add eval/results.json eval/RESULTS.md demo/examples
+          git commit -m "eval: measure the classifier on the public OCT test split" || exit 0
+          git push
