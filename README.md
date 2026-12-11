@@ -76,7 +76,11 @@ cd flask_model
 pip install torch torchvision fastapi uvicorn python-dotenv pillow numpy opencv-python requests
 ```
 
-### 5. Start the Services
+### 5. Set the environment
+
+Copy `server/.env.example` to `server/.env` and fill in your own values: your MongoDB connection string, JWT secrets, email, Twilio and API keys. Nothing secret is kept in the repo.
+
+### 6. Start the Services
 
 - **MongoDB:** Ensure MongoDB is running locally or update the connection string.
 - **AI/ML Service:**
@@ -114,7 +118,7 @@ pip install torch torchvision fastapi uvicorn python-dotenv pillow numpy opencv-
 
 - Visit `http://localhost:3000` to access the web app.
 - Register as a doctor by entering the details at SignUp page.
-- Then access the admin login page by visiting `http://localhost:3000/adminlogin` and enter the credentials: {Email: itsmuhammadfaiz.2000@gmail.com, Password: Faiz123@}
+- Then open the admin login page at `http://localhost:3000/adminlogin` with an admin account from your own database (the admin record lives in the `admins` collection).
 - Approve/Disapprove the account created for the doctor.
 - After approving the doctor account, you can login as a doctor by visiting `http://localhost:3000/login` , selecting doctor and then entering the doctor credentials.
 - Doctors can upload OCT scans, view results, save SOAP notes, and manage patients.
