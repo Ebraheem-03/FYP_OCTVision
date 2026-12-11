@@ -1,5 +1,11 @@
 Note: This is a public repository recreated so that the Final Year Project Source code is public. The commits of previous repository are all private.
 
+**Live demo:** [huggingface.co/spaces/Ebraheem03/OCTVision](https://huggingface.co/spaces/Ebraheem03/OCTVision). Upload an OCT scan and get the predicted condition with a Grad-CAM heatmap. The demo is the model only (`demo/app.py`); the full web app below runs locally.
+
+**Measured results:** on the public test split of Kermany et al.'s dataset (1,000 scans, 250 per class), the classifier gets **987 right (98.7%)**. Ten of its thirteen mistakes are drusen scans called CNV. The OCT-or-not gate wrongly refuses 38 of the 1,000 real scans. Full table, confusion matrix and the script that reproduces them: [eval/RESULTS.md](eval/RESULTS.md) (re-run with the **Evaluate** workflow).
+
+Research project, not a medical device. It has not been validated for clinical use.
+
 # OCTVision
 
 OCTVision is an AI-powered medical diagnostic platform designed to revolutionize the early diagnosis of retinal diseases using Optical Coherence Tomography (OCT) imaging technology. The system leverages Inception V3 model, Explainable AI Visualizations, and LLM Report Generation to assist medical professionals in clinical decision-making Developed by a team of Computer Science students:
