@@ -4,7 +4,7 @@ Finds the archive through Mendeley's public API, streams it, and extracts only
 the OCT test images into eval/data/test/<CLASS>/. Prints what it used so the
 run log records the exact source.
 """
-import io, json, os, re, sys, tarfile, zipfile, urllib.request
+import json, os, re, shutil, sys, tarfile, zipfile, urllib.request
 
 API = "https://data.mendeley.com/public-api/datasets/rscbjbr9sj"
 OUT = os.path.join(os.path.dirname(__file__), "data", "test")
@@ -56,7 +56,11 @@ def main():
     print(f"using version {version}: {name}")
     local = os.path.join("/tmp", name)
     if not os.path.exists(local):
-        urllib.request.urlretrieve(url, local)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (octvision-eval)"})
+        with urllib.request.urlopen(req, timeout=600) as r, open(local + ".part", "wb") as out:
+            shutil.copyfileobj(r, out, 16 * 1024 * 1024)
+        os.replace(local + ".part", local)
+    print(f"downloaded {os.path.getsize(local)} bytes")
     counts = dict.fromkeys(CLASSES, 0)
     if name.endswith(".zip"):
         z = zipfile.ZipFile(local)

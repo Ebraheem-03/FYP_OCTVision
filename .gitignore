@@ -11,3 +11,4 @@ server/flask_model/venv/
 eval/data/
 server/uploads/*
 !server/uploads/.gitkeep
+__pycache__/
